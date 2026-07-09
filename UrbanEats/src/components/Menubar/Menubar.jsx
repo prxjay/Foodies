@@ -57,7 +57,11 @@ const Menubar = () => {
       <nav className={`swiggy-nav${scrolled ? " scrolled" : ""}`}>
         <div className="nav-inner">
           {/* Logo */}
-          <Link to="/" className="nav-logo">
+          <Link 
+            to="/" 
+            className="nav-logo"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
             <img src={assets.logo} alt="UrbanEats" />
             <span className="nav-logo-text">UrbanEats</span>
           </Link>

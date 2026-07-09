@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -26,28 +26,32 @@ import { StoreContext } from "./context/StoreContext";
 
 const App = () => {
   const { token } = useContext(StoreContext);
+  const location = useLocation();
+
   return (
     <AuthProvider>
       <ScrollToTop />
       <Menubar />
       <ToastContainer />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/explore" element={<ExploreFood />} />
-        <Route path="/food/:id" element={<FoodDetails />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/order" element={token ? <PlaceOrder /> : <Login />} />
-        <Route path="/login" element={token ? <Home /> : <Login />} />
-        <Route path="/register" element={token ? <Home /> : <Register />} />
-        <Route path="/myorders" element={token ? <MyOrders /> : <Login />} />
-        <Route path="/myqueries" element={token ? <MyQueries /> : <Login />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/email-verified" element={<EmailVerified />} />
-      </Routes>
+      <div key={location.pathname} className="page-transition" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/explore" element={<ExploreFood />} />
+          <Route path="/food/:id" element={<FoodDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/order" element={token ? <PlaceOrder /> : <Login />} />
+          <Route path="/login" element={token ? <Home /> : <Login />} />
+          <Route path="/register" element={token ? <Home /> : <Register />} />
+          <Route path="/myorders" element={token ? <MyOrders /> : <Login />} />
+          <Route path="/myqueries" element={token ? <MyQueries /> : <Login />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/email-verified" element={<EmailVerified />} />
+        </Routes>
+      </div>
       <ScrollToTopButton />
       <Footer />
     </AuthProvider>

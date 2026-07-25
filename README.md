@@ -1,63 +1,20 @@
 # UrbanEats
 
-🌍 **Live Demo:** [https://urbaneats-web.vercel.app/](https://urbaneats-web.vercel.app/)
+**Live Demo:** [https://urbaneats-web.vercel.app/](https://urbaneats-web.vercel.app/)
 
 UrbanEats is a modern, full-stack food delivery platform with two connected applications: a Customer-facing App for browsing and ordering food, and an Admin Dashboard for managing orders and the restaurant menu in real-time.
 
 Both applications are built with React (Vite) and use Supabase for Authentication, Database, and Storage.
 
-## 🏗️ System Architecture
+## System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Frontend [Frontend Applications]
-        direction TB
-        Customer[Customer App<br>React/Vite]
-        Admin[Admin Dashboard<br>React/Vite]
-    end
+![System Architecture](images/system-architecture.jpg)
 
-    subgraph Backend [Supabase Backend]
-        direction TB
-        Auth[Authentication]
-        DB[(PostgreSQL DB)]
-        Storage[Storage Bucket]
-        Realtime[Realtime Subscriptions]
-    end
+## User Journey (Ordering Flow)
 
-    %% Customer Interactions
-    Customer -- "Sign In/Up" --> Auth
-    Customer -- "Fetch Menu & Place Orders" --> DB
-    
-    %% Admin Interactions
-    Admin -- "Add/Edit Menu" --> DB
-    Admin -- "Upload Food Images" --> Storage
-    Admin -- "Receive Live Orders" --> Realtime
-    
-    %% Internal
-    Realtime -. "Listens to" .-> DB
-```
+![User Journey](images/user-journey.png)
 
-## 🚶‍♂️ User Journey (Ordering Flow)
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant App as Customer App
-    participant DB as Supabase DB
-    participant Admin as Admin Panel
-    
-    User->>App: Browses Menu
-    App->>DB: Fetch Food Items
-    DB-->>App: Return Menu Data
-    User->>App: Adds Items to Cart & Checks Out
-    App->>DB: Insert Order (Status: Pending)
-    DB-->>Admin: Realtime Trigger: New Order Alert
-    Admin-->>DB: Accept Order & Update Status (Preparing)
-    DB-->>App: Realtime Trigger: Order Status Updated
-    App-->>User: "Your order is being prepared!"
-```
-
-## 🚀 Features
+## Features
 
 ### Customer App (`UrbanEats/`)
 - **Authentication**: Secure Google OAuth and Email/Password login.
@@ -71,12 +28,12 @@ sequenceDiagram
 - **Image Uploading**: Drag and drop food images that are automatically uploaded to Supabase Storage.
 - **Order Processing**: Update order statuses (Preparing, Out for Delivery, Delivered).
 
-## 🛠️ Tech Stack
+## Tech Stack
 - **Frontend**: React.js, Vite, Bootstrap, CSS
 - **Backend/BaaS**: Supabase (PostgreSQL Database, Auth, Storage)
 - **Deployment**: Vercel
 
-## 💻 Getting Started Locally
+## Getting Started Locally
 
 ### 1. Clone the repository
 ```bash
@@ -115,5 +72,5 @@ cd adminpanel
 npm run dev
 ```
 
-## 📜 License
+## License
 This project is open-source and available under the MIT License. Feel free to use, modify, and distribute the code!

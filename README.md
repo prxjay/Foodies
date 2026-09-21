@@ -37,7 +37,7 @@ Both applications are built with React (Vite) and use Supabase for Authenticatio
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/prxjay/UrbanEats.git
+git clone https://github.com/prawin-jayakhar/UrbanEats.git
 cd UrbanEats
 ```
 
